@@ -1,0 +1,11 @@
+#!/bin/bash
+set -eu
+export PATH="/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin:/sbin"
+support="$HOME/Library/Application Support/JU109 Studio"
+if [[ "$(uname -m)" != arm64 || ! -x "$support/venv/bin/python" || ! -f "$support/sfizz-1.2.3/lib/libsfizz.dylib" ]]; then
+  /usr/bin/osascript -e 'display alert "JU109 Studio" message "En un Mac Apple Silicon, abre primero Preparar JU109.command junto a la app."'
+  exit 1
+fi
+export JU109_SFIZZ="$support/sfizz-1.2.3/lib/libsfizz.dylib"
+export JU109_FLUID="$(brew --prefix fluid-synth 2>/dev/null || brew --prefix fluidsynth)/lib/libfluidsynth.dylib"
+exec "$support/venv/bin/python" "$(dirname "$0")/../Resources/studio.py"

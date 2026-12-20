@@ -1,0 +1,25 @@
+JU109 Studio para Mac con Apple Silicon
+
+Descomprime el ZIP completo y guarda la carpeta en un lugar permanente.
+Necesitas Homebrew nativo en /opt/homebrew y las herramientas de compilación
+de Apple. Si es tu primera instalación de Homebrew, sigue https://brew.sh.
+Abre Preparar JU109.command. La primera ejecución necesita Internet para
+instalar las dependencias y compilar sfizz. Cuando termine se abrirá el estudio.
+La siguiente vez puedes abrir JU109 Studio.app directamente.
+
+El paquete incluye las muestras y créditos de los instrumentos SFZ, Kawai
+vertical y Salamander C5. Selecciona un instrumento y pulsa las teclas en
+pantalla para probar el sonido. La salida es el dispositivo predeterminado
+de macOS al iniciar. Elige los audífonos con cable antes de abrir la app.
+
+Para usar el Yamaha, conecta el mismo analizador por USB, libera el equipo
+en PulseView y pulsa Conectar Yamaha. La señal de la placa va por D0.
+El pedal y la intensidad de las teclas se transmiten junto con las notas.
+En otra app del Mac selecciona JU109 Studio como entrada MIDI.
+Para MIDI inalámbrico usa Configuración de Audio MIDI de macOS para establecer
+la conexión Bluetooth MIDI antes de abrir JU109 Studio. Si macOS expone el
+receptor como destino, selecciónalo en Salida MIDI.
+
+Los tamaños de búfer se solicitan a CoreAudio. La respuesta física depende del
+Mac y del dispositivo de salida. La salida local, la captura USB y la conexión
+Bluetooth requieren comprobación en el Mac de destino.
